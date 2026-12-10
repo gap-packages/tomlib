@@ -92,7 +92,7 @@ PackageDoc := rec(
   ),
 Dependencies := rec(
   GAP :=
-    ">= 4.4",
+    ">= 4.9.1",
   NeededOtherPackages :=
     [ ["atlasrep", ">= 1.5"] ],
   SuggestedOtherPackages :=
