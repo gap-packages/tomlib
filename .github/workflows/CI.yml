@@ -19,12 +19,11 @@ concurrency:
 jobs:
   # The CI test job
   test:
-    name: "${{ matrix.gap-version }} (mode: ${{ matrix.mode }})"
+    name: ${{ matrix.gap-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        mode: [ "onlyneeded", "default" ]  # need to split it to avoid disk storage issues
         gap-version:
           - 'devel'   # current GAP development version from git
           - 'latest'  # latest GAP release
@@ -36,9 +35,28 @@ jobs:
         with:
           gap-version: ${{ matrix.gap-version }}
       - uses: gap-actions/build-pkg@v3
-      - uses: gap-actions/run-pkg-tests@v4
         with:
-          mode: ${{ matrix.mode }}
+          # only tomlib's own: recursion adds GAPDoc's texlive, unused by the tests
+          build-system-pkgs: true
+
+      # The full suite runs without coverage: tomlib.tst reads all of data/,
+      # and GAP's --cover logs every evaluation in its 3.4 million lines,
+      # 17 GB per run (issue #35).
+      - name: "Run tests"
+        uses: gap-actions/run-pkg-tests@v4
+        with:
+          coverage: false
+      - name: "Run tests with only needed packages"
+        uses: gap-actions/run-pkg-tests@v4
+        with:
+          coverage: false
+          mode: onlyneeded
+
+      # bugfix.tst exercises the package code but reads few data files.
+      - name: "Collect coverage"
+        uses: gap-actions/run-pkg-tests@v4
+        with:
+          testfile: tst/bugfix.tst
       - uses: gap-actions/process-coverage@v3
       - uses: codecov/codecov-action@v6
         with:
