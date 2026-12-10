@@ -3,6 +3,7 @@ This file describes changes in the TomLib package.
 ## Unreleased
 
 - Fix duplicate labels in the manual (#37)
+- Require GAP 4.9.1 or newer, the oldest version tested (#42)
 
 ## 1.2.11 (2024-01-12)
 
