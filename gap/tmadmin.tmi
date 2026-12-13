@@ -5,7 +5,7 @@
 #Y  Copyright (C)  1997,  Lehrstuhl D fuer Mathematik,  RWTH Aachen,  Germany
 ##
 ##  This file contains the implementation part of all functions to
-##  handle the table of marks library
+##  handle the table of marks library.
 ##
 
 
@@ -24,7 +24,7 @@ BindGlobal( "ReadTom",
 #V  LIBTOMLIST
 ##
 ##  <Ref Var="LIBTOMLIST"/> provides all necessary information about the
-##  library of table of marks.
+##  library of tables of marks.
 ##  It is a record with the following components.
 ##  <P/>
 ##  <List>
@@ -40,7 +40,7 @@ BindGlobal( "ReadTom",
 ##     information about the tables of marks stored in this file;
 ##     for each table of marks, the list of admissible identifiers is stored,
 ##     with first entry the identifier that is used in the data file;
-##     note that some tables may be not actually installed, see the component
+##     note that some tables may not actually be installed, see the component
 ##     <C>noninstalled</C> below,
 ##  </Item>
 ##  <Mark><C>names</C></Mark>
@@ -67,13 +67,13 @@ BindGlobal( "ReadTom",
 ##     information about the tables of marks stored in this file;
 ##     for each table of marks,
 ##     the list of pairs <C>[ <A>id</A>, <A>nr</A> ]</C> is stored,
-##     where <A>id</A> is the identifiers of a table of marks of a subgroup
+##     where <A>id</A> is the identifier of a table of marks of a subgroup
 ##     such that the fusion into the current table of marks is known
-##     (in the sense of a calls of <Ref Func="ALFT"/>),
+##     (in the sense of a call of <Ref Func="AFLT"/>),
 ##     and <A>nr</A> is the number of the class of these subgroups in the
 ##     current table of marks.
 ##  </Item>
-##  <List>
+##  </List>
 ##  <P/>
 ##  The record is stored in the file <F>data/tmprimar.tom</F>.
 ##  The function <C>MakeLIBTOMLIST</C> creates its final version at runtime.

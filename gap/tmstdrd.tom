@@ -24,10 +24,10 @@
 ##    The following terms occur, separated by commas.
 ##    - `|g|=q' means that the element g has order q,
 ##    - `|C(g)|=n' means that the centralizer of g in G has order n,
-##    - `|x|=q, x^m=g' means that the m-th power of of any element of order
+##    - `|x|=q, x^m=g' means that the m-th power of any element of order
 ##      q in G is conjugate to g.
 #T Unfortunately, this is not always true!
-##  - If the second entry in "N" then the entries at the positions five and
+##  - If the second entry is "N" then the entries at the positions five and
 ##    six, if bound, describe straight line programs for computing standard
 ##    generators in the sense of the ATLAS of Group Representations (w.r.t.
 ##    standardization 1) from the generators stored in the table of marks,
