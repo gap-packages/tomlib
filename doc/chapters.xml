@@ -1,12 +1,3 @@
-<?xml version="2.1" encoding="utf-8"?>
-
-<!DOCTYPE Book SYSTEM "gapdoc.dtd" [<!ENTITY ATLAS "<Package>Atlas</Package>">]>
-
-<Book Name="tomlib">
-  <#Include SYSTEM "title.xml">
-  <TableOfContents/>
-  <Body>
-
   <Chapter>
 	  <Heading>The GAP Table of Marks Library</Heading>
 	  
@@ -133,12 +124,3 @@ implemented! -->
  
   
   
-</Body>
-
-<Bibliography Databases="bib.xml"/>
-<TheIndex/>  
-</Book>
-
-
-
-	  
