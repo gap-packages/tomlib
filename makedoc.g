@@ -7,5 +7,13 @@ if fail = LoadPackage("AutoDoc", ">= 2016.01.21") then
     Error("AutoDoc 2016.01.21 or newer is required");
 fi;
 
-AutoDoc(rec( scaffold := rec( MainPage := false ),
-             gapdoc := rec( main := "tomlib.xml", files := ["gap/tmadmin.tmd", "gap/stdgen.gd"] )));
+AutoDoc(rec(
+    scaffold := rec(
+        includes := [ "chapters.xml" ],
+        bib := "bib.xml",
+        entities := rec(
+            ATLAS := "<Package>Atlas</Package>",
+        ),
+    ),
+    gapdoc := rec( files := ["gap/tmadmin.tmd", "gap/stdgen.gd"] ),
+));
