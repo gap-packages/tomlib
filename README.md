@@ -12,7 +12,7 @@ which is an add-on package for GAP 4.
 
 From the [Table of marks library documentation](https://gap-packages.github.io/tomlib/doc/chap0.html):
 
-> The concept of a *table of marks* was introduced by W. Burnside in his 1955
+> The concept of a *table of marks* was introduced by W. Burnside in his
 > book *Theory of Groups of Finite Order*. Therefore a table of marks is
 > sometimes called a Burnside matrix. The table of marks of a finite group *G*
 > is a matrix whose rows and columns are labelled by the conjugacy classes of
@@ -24,7 +24,7 @@ From the [Table of marks library documentation](https://gap-packages.github.io/t
 > of fixed points the numbers of conjugates of a subgroup *K* contained in a
 > subgroup *H* can be derived. For small groups the table of marks of *G* can
 > be constructed directly in GAP by first computing the entire subgroup lattice
-> of *G*. However, for larger groups this method is unfeasible. The GAP Table
+> of *G*. However, for larger groups this method is infeasible. The GAP Table
 > of Marks library provides access to several hundred tables of marks and their
 > maximal subgroups.
 
@@ -33,7 +33,7 @@ Support
 
 If you have found important features missing or if there is a bug,
 let us know and we will try to address it in the next version of the
-GAP Library of Tables of Marks. Please either use the our
+GAP Library of Tables of Marks. Please either use our
 [issue tracker](https://github.com/gap-packages/tomlib/issues)
 or send a short email to Liam Naughton <l.naughton@wlv.ac.uk>.
 
@@ -46,7 +46,7 @@ GAP email address <support@gap-system.org> for problems with GAP.
 Unpacking
 ---------
 
-You may have got the GAP Library of Tables of Marks as or a compressed tar
+You may have got the GAP Library of Tables of Marks as a compressed tar
 archive (filename ends with .tar.gz). Use the appropriate command on your
 system to unpack the archive.
 

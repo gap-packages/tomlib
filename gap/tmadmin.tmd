@@ -159,8 +159,7 @@ DeclareGlobalFunction( "SetActualLibFileName" );
 ##
 ##  <Description>
 ##  The library format of a library table of marks is a call to the function
-##  <C>LIBTOM</C>, with the arguments sorted as in <C>TableOfMarksComponents</C>
-##  .
+##  <C>LIBTOM</C>, with the arguments sorted as in <C>TableOfMarksComponents</C>.
 ##  <P/>
 ##  <C>AFLT</C> adds a fusion map <A>value</A> from the table of marks with name
 ##  <A>source</A> to the table of marks with name <A>destination</A>.
@@ -252,7 +251,7 @@ DeclareAttribute( "NamesLibTom", IsString );
 ##
 ##  <Description>
 ##  Are there any fusions from the library table of marks <A>tom</A> or  the
-##  table of marks with name <A>string</A> into other library tables  marks?
+##  table of marks with name <A>string</A> into other library tables of marks?
 ##  <P/>
 ##  <C>NotifiedFusionsOfLibTom</C> returns the names of all such tables of marks.
 ##  <C>FusionsOfLibTom</C> returns the complete fusion maps. For that the
@@ -286,12 +285,12 @@ DeclareAttribute( "FusionsOfLibTom", IsString );
 ##  <Attr Name="FusionsToLibTom" Arg='string' Label="FusionsToLibTomString"/>
 ##
 ##  <Description>
-##  Are there any fusions from other library table of marks to <A>tom</A> or the
-##  table of marks with name <A>string</A>.
+##  Are there any fusions from other library tables of marks to <A>tom</A> or the
+##  table of marks with name <A>string</A>?
 ##  <P/>
 ##  <C>NotifiedFusionsToLibTom</C> returns the names of all such tables of marks.
 ##  <C>FusionsToLibTom</C> returns the complete fusion maps.
-##  For that, the correponding library files have to be loaded.
+##  For that, the corresponding library files have to be loaded.
 ##  </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
