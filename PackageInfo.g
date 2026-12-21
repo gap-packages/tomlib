@@ -1,130 +1,103 @@
 #############################################################################
+##  
+##  Demo PackageInfo.g for the GitHubPagesForGAP
 ##
-##  PackageInfo.g for the GAP 4 package TomLib                  Liam Naughton
-##
+
 SetPackageInfo( rec(
-PackageName :=
-  "TomLib",
-Subtitle :=
-  "The GAP Library of Tables of Marks",
-Version :=
-  "1.2.11",
-Date := "12/01/2024", # dd/mm/yyyy format
-License := "GPL-2.0-or-later",
-SourceRepository := rec(
-    Type := "git",
-    URL := "https://github.com/gap-packages/tomlib",
-),
-IssueTrackerURL := Concatenation( ~.SourceRepository.URL, "/issues" ),
-PackageWWWHome  := "https://gap-packages.github.io/tomlib",
-README_URL      := Concatenation( ~.PackageWWWHome, "/README" ),
-PackageInfoURL  := Concatenation( ~.PackageWWWHome, "/PackageInfo.g" ),
-ArchiveURL      := Concatenation( ~.SourceRepository.URL,
-                                 "/releases/download/v", ~.Version,
-                                 "/tomlib-", ~.Version ),
-ArchiveFormats :=
-  ".tar.gz",
+
+PackageName := "GitHubPagesForGAP",
+
+Subtitle := "A GitHub Pages generator for GAP packages",
+Version := "0.4",
+Date := "10/04/2025", # dd/mm/yyyy format
+License := "0BSD",
+
 Persons := [
-rec(
-    LastName := "Merkwitz",
-    FirstNames := "Thomas",
-    IsAuthor := true,
-    IsMaintainer := false,
-    Email := "tmez2525@web.de"
+  rec(
+    LastName      := "Horn",
+    FirstNames    := "Max",
+    IsAuthor      := true,
+    IsMaintainer  := true,
+    Email         := "mhorn@rptu.de",
+    WWWHome       := "https://www.quendi.de/math",
+    GitHubUsername:= "fingolfin",
+    PostalAddress := Concatenation(
+                       "Fachbereich Mathematik\n",
+                       "RPTU Kaiserslautern-Landau\n",
+                       "Gottlieb-Daimler-Straße 48\n",
+                       "67663 Kaiserslautern\n",
+                       "Germany" ),
+    Place         := "Kaiserslautern, Germany",
+    Institution   := "RPTU Kaiserslautern-Landau"
   ),
-rec(
-    LastName := "Naughton",
-    FirstNames := "Liam",
-    IsAuthor := true,
-    IsMaintainer := true,
-    Email := "l.naughton@wlv.ac.uk",
-    Place := "Wolverhampton",
-    Institution := "School of Mathematics and Computer Science, University of Wolverhampton",
-    PostalAddress := Concatenation( [
-      "Liam Naughton\n",
-      "School of Mathematics and Computer Science\n",
-      "University of Wolverhampton\n",
-      "Wulfruna Street\n",
-      "Wolverhampton\n",
-      "United Kingdom\n",
-      "WV1 1LY"
-      ] )
+
+  rec(
+    LastName      := "Thor",
+    FirstNames    := "A. U.",
+    IsAuthor      := true,
+    IsMaintainer  := false,
+    #Email         := "author@example.com",
   ),
-rec(
-    LastName := "Pfeiffer",
-    FirstNames := "Götz",
-    IsAuthor := true,
-    IsMaintainer := true,
-    Email := "goetz.pfeiffer@nuigalway.ie",
-    Place := "Galway"
-#   Institution := "",
-#   PostalAddress := Concatenation( [
-#     ] )
+
+  rec(
+    LastName      := "Itor",
+    FirstNames    := "Jan",
+    IsAuthor      := false,
+    IsMaintainer  := true,
+    #Email         := "janitor@example.com",
   ),
-  ],
-Status :=
-  "deposited",
-#CommunicatedBy :=
-#  "name (place)",
-#AcceptDate :=
-#  "MM/YYYY",
-README_URL :=
-  Concatenation( ~.PackageWWWHome, "/README.md" ),
-PackageInfoURL :=
-  Concatenation( ~.PackageWWWHome, "/PackageInfo.g" ),
-AbstractHTML := Concatenation( [
-  "The package contains the <span class=\"pkgname\">GAP</span> ",
-  "Library of Tables of Marks"
-  ] ),
+],
+
+Status := "other",
+
+# The following are not strictly necessary in your own PackageInfo.g
+# (in the sense that update.g only looks at the usual fields
+# like PackageWWWHome, ArchiveURL etc.). But they are convenient
+# if you use exactly the scheme for your package website that we propose.
+GithubUser := "gap-system",
+GithubRepository := ~.PackageName,
+GithubWWW := Concatenation("https://github.com/", ~.GithubUser, "/", ~.GithubRepository),
+
+PackageWWWHome := Concatenation("https://", ~.GithubUser, ".github.io/", ~.GithubRepository, "/"),
+README_URL     := Concatenation( ~.PackageWWWHome, "README.md" ),
+PackageInfoURL := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
+# The following assumes you are using the Github releases system. If not, adjust
+# it accordingly.
+ArchiveURL     := Concatenation(~.GithubWWW,
+                    "/releases/download/v", ~.Version, "/",
+                    ~.GithubRepository, "-", ~.Version),
+
+ArchiveFormats := ".tar.gz .tar.bz2",
+
+AbstractHTML := 
+  "This is a pseudo package that contains no actual\
+  <span class=\"pkgname\">GAP</span> code. Instead, it is a template for other\
+  GAP packages that allows to quickly setup GitHub Pages.",
+
 PackageDoc := rec(
-  BookName :=
-    "TomLib",
-  ArchiveURLSubset :=
-    [ "doc", "htm" ],
-  HTMLStart :=
-    "doc/chap0_mj.html",
-  PDFFile :=
-    "doc/manual.pdf",
-  SixFile :=
-    "doc/manual.six",
-  LongTitle :=
-    "The GAP Library of Tables of Marks"
-  ),
-Dependencies := rec(
-  GAP :=
-    ">= 4.4",
-  NeededOtherPackages :=
-    [ ["atlasrep", ">= 1.5"] ],
-  SuggestedOtherPackages :=
-    [ ["ctbllib", ">= 1.1"] ],
-  ExternalConditions :=
-    []
-  ),
-AvailabilityTest :=
-  ReturnTrue,
-TestFile :=
-  "tst/testall.g",
-Keywords :=
-  [ "table of marks", "Burnside matrix", "subgroup lattice",
-    "finite simple groups", "Moebius function", "Euler function" ],
-
-AutoDoc := rec(
-    TitlePage := rec(
-        Copyright := """
-            &copyright; 2016 We adopt the copyright regulations of GAP as
-            detailed in the copyright notice in the GAP manual.
-            """,
-
-        Acknowledgements := """
-            This documentation was prepared with the <Package>GAPDoc</Package>
-            package by Frank Lübeck and Max Neunhöffer.
-            """,
-    )
+  BookName  := "GitHubPagesForGAP",
+  ArchiveURLSubset := ["doc"],
+  HTMLStart := "doc/chap0.html",
+  PDFFile   := "doc/manual.pdf",
+  SixFile   := "doc/manual.six",
+  LongTitle := "A GitHub Pages generator for GAP packages",
 ),
 
+# The following dependencies are fake and for testing / demo purposes
+Dependencies := rec(
+  GAP := ">=4.8.1",
+  NeededOtherPackages := [
+    ["GAPDoc", ">= 1.2"],
+    ["IO", ">= 4.1"],
+  ],
+  SuggestedOtherPackages := [["orb", ">= 4.2"]],
+  ExternalConditions := []
+),
 
-) );
+AvailabilityTest := ReturnTrue,
 
-#############################################################################
-##
-#E
+Keywords := ["GitHub Pages", "GAP"]
+
+));
+
+
