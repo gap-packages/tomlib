@@ -104,7 +104,7 @@
 ##      a list of strings, the <M>i</M>-th entry being the name of the
 ##      conjugacy class containing the <M>i</M>-th standard generator,
 ##      according to the &ATLAS; character table of the group
-##      (see&nbsp;<Ref Func="ClassNames" BookName="ref"/>), and
+##      (see&nbsp;<Ref Func="ClassNames" BookName="ref"/>),
 ##  <!-- function that tries to compute the classes from the <C>description</C> value-->
 ##  <!-- and the character table? -->
 ##  </Item>
@@ -117,7 +117,7 @@
 ##  </Item>
 ##  <Mark><C>standardization</C></Mark>
 ##  <Item>
-##	a positive integer <M>i</M>; Whenever <C>ATLAS</C> returns <K>true</K> the value of <M>i</M> means that the generators 
+##	a positive integer <M>i</M>; whenever <C>ATLAS</C> is <K>true</K> the value of <M>i</M> means that the generators 
 ##	stored in the group are standard generators w.r.t. standardization <M>i</M>, in the sense of Rob Wilson's &ATLAS; of Group Representations.
 ##  </Item>
 ##  </List>
@@ -133,12 +133,12 @@
 ##  can be computed by <Ref Func="HumanReadableDefinition"/>.
 ##  <Example><![CDATA[
 ##  gap> StandardGeneratorsInfo( TableOfMarks( "L3(3)" ) );
-##[ rec( ATLAS := true, 
-##      description := "|a|=2, |b|=3, |C(b)|=9, |ab|=13, |ababb|=4", 
-##      generators := "a, b", 
-##      script := [ [ 1, 2 ], [ 2, 3 ], [ [ 2, 1 ], [ "|C(",, ")|" ], 9 ], 
-##          [ 1, 1, 2, 1, 13 ], [ 1, 1, 2, 1, 1, 1, 2, 1, 2, 1, 4 ] ], 
-##      standardization := 1 ) ]
+##  [ rec( ATLAS := true, 
+##        description := "|a|=2, |b|=3, |C(b)|=9, |ab|=13, |ababb|=4", 
+##        generators := "a, b", 
+##        script := [ [ 1, 2 ], [ 2, 3 ], [ [ 2, 1 ], [ "|C(",, ")|" ], 9 ], 
+##            [ 1, 1, 2, 1, 13 ], [ 1, 1, 2, 1, 1, 1, 2, 1, 2, 1, 4 ] ], 
+##        standardization := 1 ) ]
 ##  ]]></Example>
 ##  </Description>
 ##  </ManSection>
@@ -212,7 +212,7 @@ DeclareGlobalFunction( "ScriptFromString" );
 ##  <Var Name="StandardGeneratorsFunctions"/>
 ##
 ##  <Description>
-##  <Ref Func="StandardGeneratorsFunctions"/> is a list of even length.
+##  <Ref Var="StandardGeneratorsFunctions"/> is a list of even length.
 ##  At position <M>2i-1</M>, a function of two arguments is stored,
 ##  which are expected to be a group and a group element.
 ##  At position <M>2i</M> a list of strings is stored such that first
@@ -223,7 +223,7 @@ DeclareGlobalFunction( "ScriptFromString" );
 ##  <C>(</C> and <C>)</C>.
 ##  <P/>
 ##  This list is used by the functions
-##  <Ref Func="StandardGeneratorsInfo" Label="for groups"/>),
+##  <Ref Func="StandardGeneratorsInfo" Label="for groups"/>,
 ##  <Ref Func="HumanReadableDefinition"/>, and
 ##  <Ref Func="ScriptFromString"/>.
 ##  Note that the lists at even positions must be pairwise different.
@@ -311,9 +311,9 @@ DeclareGlobalFunction( "IsStandardGeneratorsOfGroup" );
 ##  gap> a5:= AlternatingGroup( 5 );
 ##  Alt( [ 1 .. 5 ] )
 ##  gap> info:= StandardGeneratorsInfo( TableOfMarks( "A5" ) )[1];
-## rec( ATLAS := true, description := "|a|=2, |b|=3, |ab|=5", 
-##  generators := "a, b", script := [ [ 1, 2 ], [ 2, 3 ], [ 1, 1, 2, 1, 5 ] ], 
-##  standardization := 1 )
+##  rec( ATLAS := true, description := "|a|=2, |b|=3, |ab|=5", 
+##    generators := "a, b", script := [ [ 1, 2 ], [ 2, 3 ], [ 1, 1, 2, 1, 5 ] ], 
+##    standardization := 1 )
 ##  gap> IsStandardGeneratorsOfGroup( info, a5, [ (1,3)(2,4), (3,4,5) ] );
 ##  true
 ##  gap> IsStandardGeneratorsOfGroup( info, a5, [ (1,3)(2,4), (1,2,3) ] );
@@ -349,7 +349,7 @@ DeclareGlobalFunction( "StandardGeneratorsOfGroup" );
 ##  In this case, the <Ref Func="GeneratorsOfGroup" BookName="ref"/> value of the underlying
 ##  group <M>G</M> of <A>tom</A> is assumed to be in fact a list of
 ##  standard generators for <M>G</M>;
-##  So one should be careful when setting the
+##  so one should be careful when setting the
 ##  <Ref Func="StandardGeneratorsInfo" Label="for tables of marks"/> value
 ##  by hand.
 ##  <P/>
@@ -358,7 +358,7 @@ DeclareGlobalFunction( "StandardGeneratorsOfGroup" );
 ##  of a table of marks if it is not yet stored.
 ##  <P/>
 ##  <Example><![CDATA[
-##  gap> a5:=TableOfMarks("A5");
+##  gap> a5:= TableOfMarks( "A5" );;
 ##  gap> std:= StandardGeneratorsInfo( a5 );
 ##  [ rec( ATLAS := true, description := "|a|=2, |b|=3, |ab|=5", 
 ##      generators := "a, b", script := [ [ 1, 2 ], [ 2, 3 ], [ 1, 1, 2, 1, 5 ] 
