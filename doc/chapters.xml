@@ -1,43 +1,50 @@
-  <Chapter>
-	  <Heading>The GAP Table of Marks Library</Heading>
-	  
-	  
-	  <Section><Heading>Tables Of Marks</Heading>
-		  
-		  The concept of a <E>Table of Marks</E><Index>table of marks</Index> was introduced by W. Burnside in his
-		  book <Q>Theory of Groups of Finite Order</Q> <Cite Key="Bur55"/>. Therefore a table of marks is sometimes called a <E>Burnside matrix</E><Index>Burnside matrix</Index>.
-		  
-		  The table of marks of a finite group <M>G</M>  is a matrix whose rows and
-		  columns are labelled by the conjugacy classes of subgroups of <M>G</M>
-		  and where for two subgroups <M>H</M> and <M>K</M> the <M>(H, K)</M>&ndash;entry is
-		  the number of fixed points of <M>K</M> in the transitive action of <M>G</M>
-		  on the cosets of <M>H</M> in <M>G</M>.
-		  So the table of marks characterizes the set of all permutation
-		  representations of <M>G</M>.
-		  
-		  Moreover, the table of marks gives a compact description of the subgroup
-		  lattice of <M>G</M>, since from the numbers of fixed points the numbers of
-		  conjugates of a subgroup <M>K</M> contained in a subgroup <M>H</M> can be derived.
-		  
-		  For small groups the table of marks of <M>G</M> can be constructed directly in GAP by first computing the entire subgroup lattice of <M>G</M>. However, for larger groups this method is infeasible. The GAP Table of Marks library provides access to several hundred tables of marks and their maximal subgroups.
-		 
-		  
-		
-		  
-	  </Section>
+<Chapter>
+<Heading>The GAP Table of Marks Library</Heading>
 
-	  <Section>
-		  <Heading>Installing The Table of Marks Library</Heading>
-		  
-		  Download the archives in your preferred format. Unpack the archives inside the pkg directory of your GAP installation.
-		 Load the package:
-		<Log>
+
+<Section>
+<Heading>Tables Of Marks</Heading>
+
+The concept of a <E>Table of Marks</E><Index>table of marks</Index> was
+introduced by W. Burnside in his book <Q>Theory of Groups of Finite Order</Q>
+<Cite Key="Bur55"/>. Therefore a table of marks is sometimes called a
+<E>Burnside matrix</E><Index>Burnside matrix</Index>.
+
+The table of marks of a finite group <M>G</M>  is a matrix whose rows and
+columns are labelled by the conjugacy classes of subgroups of <M>G</M> and
+where for two subgroups <M>H</M> and <M>K</M> the <M>(H, K)</M>&ndash;entry is
+the number of fixed points of <M>K</M> in the transitive action of <M>G</M> on
+the cosets of <M>H</M> in <M>G</M>. So the table of marks characterizes the
+set of all permutation representations of <M>G</M>.
+
+Moreover, the table of marks gives a compact description of the subgroup
+lattice of <M>G</M>, since from the numbers of fixed points the numbers of
+conjugates of a subgroup <M>K</M> contained in a subgroup <M>H</M> can be
+derived.
+
+For small groups the table of marks of <M>G</M> can be constructed directly in
+GAP by first computing the entire subgroup lattice of <M>G</M>. However, for
+larger groups this method is infeasible. The GAP Table of Marks library
+provides access to several hundred tables of marks and their maximal
+subgroups.
+
+</Section>
+
+
+<Section>
+<Heading>Installing The Table of Marks Library</Heading>
+
+Download the archives in your preferred format. Unpack the archives inside the pkg directory of your GAP installation.
+Load the package:
+<Log>
 gap&gt; LoadPackage("tomlib");
 true</Log>
-	  </Section>
-	  <Section>
-		  <Heading>Contents</Heading>
-		  TomLib contains several hundred tables of marks. For a complete list of the contents of the library do the following.
+</Section>
+
+
+<Section>
+<Heading>Contents</Heading>
+TomLib contains several hundred tables of marks. For a complete list of the contents of the library do the following.
 <Log>
 gap&gt; names:=AllLibTomNames();;
 gap&gt; "A5" in names;
@@ -46,16 +53,16 @@ true
 The current version of TomLib contains the tables of marks of the groups listed below as well as the tables of many of their maximal subgroups
 and automorphism groups.
 
-
-
 The alternating groups <M>A_n</M>
 <List>
 <Item>  for <M> n = 5, 6, 7, 8, 9, 10, 11, 12, 13 </M>.</Item>
 </List>
+
 The symmetric groups <M>S_n</M>
 <List>
 <Item>  for <M>n = 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 </M>.</Item>
 </List>
+
 The linear groups
 <M>L_{2}(n)</M> for
 <List>
@@ -68,7 +75,6 @@ along with
 <Item><M>L_{4}(3), L_{3}(8), L_{3}(11) </M>.</Item>
 </List>
 
-
 The unitary groups
 <List>
 <Item><M>U_{3}(3), U_{4}(3), U_{3}(5), U_{3}(4), U_{3}(11), U_{3}(7), U_{3}(8)</M></Item>
@@ -78,8 +84,10 @@ The sporadic groups
 <List>
 <Item> <M>Co_3, HS, McL, He, J_1, J_2, J_3, M_{11}, M_{12}, M_{22}, M_{23}, M_{24} </M> </Item>
 </List>
-The names given to each subgroup are consistent with those used in Robert Wilson's &ATLAS; of Group Representations <Cite Key="AGR"/>.
-For example, if you wish to access the table of marks of the maximal subgroup <C>"5:4xA5"</C> of the Higman&ndash;Sims group do the following:
+The names given to each subgroup are consistent with those used in Robert
+Wilson's &ATLAS; of Group Representations <Cite Key="AGR"/>.
+For example, if you wish to access the table of marks of the maximal subgroup
+<C>"5:4xA5"</C> of the Higman&ndash;Sims group do the following:
 <Log>
 gap&gt; TableOfMarks("5:4xA5");
 TableOfMarks( "5:4xA5" )
@@ -89,7 +97,8 @@ TableOfMarks( "5:4xA5" )
 
 <Section>
 <Heading>Administrative Functions</Heading>
-Here we document some of the administrative facilities for the &GAP; library of tables of marks.
+Here we document some of the administrative facilities for the &GAP; library
+of tables of marks.
 
 <#Include Label="LIBTOMKNOWN">
 <#Include Label="IsLibTomRep">
@@ -103,8 +112,8 @@ Here we document some of the administrative facilities for the &GAP; library of 
 <#Include Label="NotifiedFusionsToLibTom">
 <#Include Label="UnloadTableOfMarksData">
 </Section>
-<!--
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
+
+
 <Section Label="Standard Generators of Groups">
 <Heading>Standard Generators of Groups</Heading>
 
