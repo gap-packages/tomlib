@@ -61,7 +61,7 @@
 ##  <Mark>A <E>definition</E> <M>[ i, n, k ]</M> or <M>[ i, n ]</M></Mark>
 ##  <Item>
 ##      means to search for an element of order <M>n</M>,
-##      and to take its <M>k</M>-th power as candidate for the <M>i</M>-th
+##      and to take its <M>k</M>-th power as a candidate for the <M>i</M>-th
 ##      standard generator (the default for <M>k</M> is <M>1</M>),
 ##  </Item>
 ##  <Mark>a <E>relation</E> <M>[ i_1, k_1, i_2, k_2, \ldots, i_m, k_m, n ]</M> with <M>m > 1</M></Mark>
